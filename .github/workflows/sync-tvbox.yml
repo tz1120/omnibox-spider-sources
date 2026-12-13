@@ -1,0 +1,41 @@
+name: 自动同步 TVBox 接口
+
+# 定时同步上游公开接口到本仓库的 tvbox.json
+# 使用 GitHub 内置的 GITHUB_TOKEN 推送，无需 PAT
+
+on:
+  schedule:
+    # UTC 时间，每天 02:00 / 14:00 各同步一次（北京时间 10:00 / 22:00）
+    - cron: '0 2,14 * * *'
+  workflow_dispatch:  # 允许在 Actions 页面手动触发
+
+# 关键：给 GITHUB_TOKEN 写入权限
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 运行同步脚本
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python tvbox_sync.py \
+            --config sync_config.json \
+            --user "${{ github.repository_owner }}" \
+            --repo "${{ github.event.repository.name }}" \
+            --path "tvbox.json"
+
+      - name: 输出结果
+        run: |
+          echo "同步完成时间: $(date '+%Y-%m-%d %H:%M:%S')"
+          echo "配置地址: https://gh-proxy.org/https://raw.githubusercontent.com/${{ github.repository }}/main/tvbox.json"
