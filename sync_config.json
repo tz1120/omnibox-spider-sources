@@ -1,0 +1,17 @@
+{
+  "_说明": "TVBox 自动同步配置。sources 按先后顺序尝试，成功即用；每个源配了直连+gh-proxy两条，海外直连优先、国内自动回退代理。已实测可用。",
+  "sources": [
+    "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%A4%9A%E4%BB%93%E8%AE%A2%E9%98%85.json",
+    "https://gh-proxy.org/https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%A4%9A%E4%BB%93%E8%AE%A2%E9%98%85.json",
+    "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/tvbox.json",
+    "https://gh-proxy.org/https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/tvbox.json",
+    "https://raw.githubusercontent.com/tushen6/Tomorrow/master/tvbox.json",
+    "https://gh-proxy.org/https://raw.githubusercontent.com/tushen6/Tomorrow/master/tvbox.json"
+  ],
+  "ua": "okhttp/3.15",
+  "user": "tz1120",
+  "repo": "omnibox-spider-sources",
+  "path": "tvbox.json",
+  "out": "synced_tvbox.json",
+  "_token说明": "token 不要写这里！本地运行用 --token 参数或 GITHUB_TOKEN 环境变量；GitHub Actions 用 secrets 自动提供。"
+}
